@@ -10,7 +10,8 @@ async function bootstrap() {
 
   const configService = app.get(ConfigService);
 
-  const port = configService.get('APP_PORT') || 4000;
+  const port =
+    Number(configService.get('APP_PORT') || configService.get('PORT')) || 4000;
 
   app.enableCors({
     origin: (req, callback) => callback(null, true),
